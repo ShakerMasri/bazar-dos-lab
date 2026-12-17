@@ -1,90 +1,98 @@
-# Partner Handoff — End of Chunk 1
+# Partner handoff: Lab 2
 
-## Completed Work
+The catalog side of Lab 2 is finished and tested: load balancer, two catalog replicas, their synchronization, cache invalidation and the experiment 2 script.
 
-The Catalog service and the Search/Info portion of the
-Front-end are implemented.
+Remaining: the cache, the order replicas and experiment 1. Please do the cache first, because experiment 2 cannot run without it.
 
-Both services communicate using HTTP REST and JSON.
+## How the system works now
 
-Docker Compose currently manages two Linux containers.
+```text
+client -> frontend :5000
+            |-- search/info, round-robin --> catalog-1 (primary, host port 5001)
+            |                                catalog-2 (backup,  host port 5003)
+            |-- purchase --> order --> catalog-1
+```
 
-## Catalog Service
+- **Reads** go to both catalogs in turn. If one is down, the frontend uses the other.
+- **Writes** are done only by `catalog-1`, one at a time. It then copies the new values to `catalog-2`. A write sent to `catalog-2` is passed to `catalog-1`.
+- **Purchases are never retried** by the frontend. If a reply is lost, the book may already be sold, and a retry could sell it twice. Please keep it that way.
+- **Three new books** were added: 5 (distributed systems), 6 and 7 (undergraduate school).
 
-Internal Docker address: http://catalog:5000
-Host address: http://localhost:5001
+## Run it
 
-Endpoints:
+```powershell
+git checkout main
+git pull
+docker compose down --remove-orphans
+docker compose up -d --build
+python -m pip install -r requirements-dev.txt
+python -m pytest tests
+```
 
-GET /health
-GET /search/<topic>
-GET /info/<id>
-PATCH /update/<id>
+Expected result: `20 passed`. The containers must be running, because some tests call ports 5001 and 5003.
 
-Update request examples:
+## Remaining 1: the cache (in `frontend/`)
 
-{"stock_delta": -1}
-{"stock_delta": 5}
-{"price": 60}
+Cache the answers of `/info/<id>` inside the frontend process, with a size limit and LRU replacement. Only cache answers with status 200. Never cache purchases.
 
-Only one update field is accepted per request.
+### The endpoint the catalog already calls
 
-Stock updates are atomic and cannot produce negative inventory.
+```text
+DELETE /cache/<id>
+```
 
-Important responses:
-- 200: Successful operation
-- 400: Invalid update request
-- 404: Book not found
-- 409: Insufficient stock
+- Remove that book from the cache and return 200. Returning 404 when the book is not cached is also fine.
+- Answer within 1 second. If the cache times out or returns a 5xx, the catalog refuses the write with 503, because the cache might still hold the old value.
+- It is called **twice for each write**: once before the database changes (the lab requires this) and once after both catalogs are updated.
+- Today it returns 404 because the endpoint does not exist yet. You can see the calls with `docker compose logs catalog-1`.
 
-## Front-end Service
+### One race to handle
 
-Host address: http://localhost:5000
+A slow reader can fetch the old value, then store it after the second `DELETE` has already passed. The cache would then keep a wrong value. To prevent it:
 
-Implemented:
-GET /search/<topic>
-GET /info/<id>
+1. Keep a version number for each book, starting at 0.
+2. Every `DELETE /cache/<id>` increases that number, **even if the book is not in the cache**.
+3. On a cache miss, remember the number before asking the catalog.
+4. Store the answer only if the number has not changed.
 
-The Front-end forwards requests to Catalog using HTTP.
+Use one lock for the cache data and the version numbers, because Flask handles requests in several threads. Do not hold the lock while calling the catalog.
 
-## Database
+### Two things the experiments need
 
-Catalog uses SQLite.
+- A response header on `/info`: `X-Cache: HIT` or `X-Cache: MISS`.
+- An environment variable that turns the cache off, for example `CACHE_ENABLED=0`.
 
-The initial four books are inserted automatically when
-the database is first initialized.
+### Check that it works
 
-Docker stores the database in a persistent named volume.
+```powershell
+python experiments/experiment2.py
+```
 
-Existing inventory is not reset during application restarts.
+The script writes `docs/experiment2.md` and `docs/experiment2.png`. If the result is `PASSED`, the cache works correctly with the catalog. `FAILED` means some reads returned an old value: check the version numbers first.
 
-## Work Remaining for Partner
+## Remaining 2: order replicas (in `order/`)
 
-1. Implement the Order microservice.
-2. Create a separate persistent SQLite orders database.
-3. Implement POST /purchase/<id>.
-4. Query Catalog to check item availability.
-5. Decrease inventory through Catalog's Update API.
-6. Record purchase results and handle failures.
-7. Add Purchase forwarding to Front-end.
-8. Add Order to Docker Compose as the third container.
-9. Implement the host command-line client.
-10. Complete end-to-end and failure testing.
-11. Record actual program output in docs/.
-12. Prepare the required 2–3 page design document.
+Run `order-1` and `order-2`, each with its own volume, and keep their order logs identical.
 
-## Important Design Notes
+- In `compose.yaml`, the frontend only needs the new addresses:
+  `ORDER_URLS: http://order-1:5000,http://order-2:5000`
+- `order_id` is `AUTOINCREMENT` now. With two databases, both would create order 1, 2, 3. You need IDs that cannot repeat, such as a UUID.
+- `catalog/replication.py` shows one way to copy writes, and to resend what the other replica missed while it was down.
+- `order/Dockerfile` copies files by name (`COPY app.py database.py ./`). Add any new file there, or the container will not start.
+- Renaming `order` to `order-1` also means changing the name in `tests/e2e_validation.py` (`count_orders`) and `tests/run_validation.sh` (the `logs` line).
+- Leave `CATALOG_URL` in the order services as `http://catalog-1:5000`.
 
-Order must communicate with Catalog through HTTP,
-not by directly accessing Catalog's SQLite database.
+## Remaining 3: experiment 1
 
-Catalog stock decrements are atomic, preventing overselling.
+Measure the average response time of a query and of a purchase, with the cache on and with it off. Put a table, a plot and a short explanation in `docs/`.
 
-The complete purchase operation is not yet an atomic
-transaction across Catalog and Order databases.
+## Report
 
-Use the existing environment-variable configuration for
-service URLs and database paths.
+The draft is `docs/lab2-design-report.md`. Add the cache design and the order replication where it says `TODO`, and keep the whole report within three pages.
 
-Do not overwrite the existing Catalog implementation.
-Extend the project using feature branches and Pull Requests.
+## Not done or not checked yet
+
+- `tests/run_validation.sh` was updated for the new services, but has not been run since Lab 2 started. Run it once the order replicas are ready. It also writes the output file we have to submit.
+- If `catalog-1` is down, reads still work but purchases return 503.
+- If `catalog-1` crashes in the middle of a purchase, the stock can go down without an order being recorded. The lab does not ask us to solve this, so it goes in the report as a limitation.
+- `README.md` still describes Lab 1.
