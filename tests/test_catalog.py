@@ -11,9 +11,7 @@ def test_search_distributed_systems():
 
     books = response.json()
 
-    assert len(books) == 2
-    assert books[0]["id"] == 1
-    assert books[1]["id"] == 2
+    assert [book["id"] for book in books] == [1, 2, 5]
 
 
 def test_info_existing_book():
