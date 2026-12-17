@@ -1,11 +1,13 @@
 services:
   # Two catalog replicas: same code, but each one has its own database volume.
+  # catalog-1 is the primary (orders all writes), catalog-2 is the backup.
   catalog-1:
     build: ./catalog
     ports:
       - "127.0.0.1:${CATALOG_HOST_PORT:-5001}:5000"
     environment:
       REPLICA_NAME: catalog-1
+      BACKUP_URL: http://catalog-2:5000
       DB_PATH: /data/catalog.db
     volumes:
       - catalog-1-data:/data
@@ -17,9 +19,12 @@ services:
       - "127.0.0.1:${CATALOG2_HOST_PORT:-5003}:5000"
     environment:
       REPLICA_NAME: catalog-2
+      PRIMARY_URL: http://catalog-1:5000
       DB_PATH: /data/catalog.db
     volumes:
       - catalog-2-data:/data
+    depends_on:
+      - catalog-1
     restart: unless-stopped
 
   order:
