@@ -8,6 +8,7 @@ services:
     environment:
       REPLICA_NAME: catalog-1
       BACKUP_URL: http://catalog-2:5000
+      CACHE_URL: http://frontend:5000
       DB_PATH: /data/catalog.db
     volumes:
       - catalog-1-data:/data

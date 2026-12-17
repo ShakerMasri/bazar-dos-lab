@@ -11,6 +11,7 @@ from threading import Lock, Thread
 
 import requests
 
+from cache_client import invalidate
 from database import DB_PATH
 
 log = logging.getLogger("replication")
@@ -100,6 +101,8 @@ def resend_missed():
             with write_lock:
                 for item_number in sorted(missed):
                     _send(item_number)
+                    # The cache may hold an old value read from the backup.
+                    invalidate(item_number)
                     missed.discard(item_number)
             log.info("backup is up to date again")
         except requests.RequestException:
