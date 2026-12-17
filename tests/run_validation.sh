@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 export BAZAR_TEST_PROJECT="shaker_bazar_validation"
 export FRONTEND_HOST_PORT=5100
 export CATALOG_HOST_PORT=5101
+export CATALOG2_HOST_PORT=5103
 export BAZAR_TEST_FRONTEND="http://127.0.0.1:${FRONTEND_HOST_PORT}"
 export BAZAR_TEST_CATALOG="http://127.0.0.1:${CATALOG_HOST_PORT}"
 
@@ -21,7 +22,7 @@ fi
 
 cleanup() {
   echo "Saving isolated service logs in docs/service-logs.txt..."
-  docker compose -p "$BAZAR_TEST_PROJECT" logs --no-color catalog order frontend > docs/service-logs.txt 2>&1 || true
+  docker compose -p "$BAZAR_TEST_PROJECT" logs --no-color catalog-1 catalog-2 order frontend > docs/service-logs.txt 2>&1 || true
   echo "Deleting ONLY the isolated '$BAZAR_TEST_PROJECT' containers and volumes..."
   docker compose -p "$BAZAR_TEST_PROJECT" down -v --remove-orphans || true
 }

@@ -1,9 +1,13 @@
 
 from flask import Flask, jsonify, request
+import os
 import sqlite3
 from database import DB_PATH, init_db
 
 app = Flask(__name__)
+
+# Which replica this process is. Both replicas run this same code.
+REPLICA_NAME = os.getenv("REPLICA_NAME", "catalog")
 
 init_db()
 
@@ -12,6 +16,7 @@ init_db()
 def health():
     return jsonify({
         "service": "catalog",
+        "replica": REPLICA_NAME,
         "status": "ok"
     })
 

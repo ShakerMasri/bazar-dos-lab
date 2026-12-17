@@ -67,9 +67,9 @@ def main():
 
     print("SECTION A: HOST CLIENT / REST APIS")
     matches = checked("GET", FRONTEND + "/search/distributed%20systems", 200)
-    assert [x["id"] for x in matches] == [1, 2]
+    assert [x["id"] for x in matches] == [1, 2, 5]
     matches = checked("GET", FRONTEND + "/search/undergraduate%20school", 200)
-    assert [x["id"] for x in matches] == [3, 4]
+    assert [x["id"] for x in matches] == [3, 4, 6, 7]
     assert checked("GET", FRONTEND + "/search/nonexistent", 200) == []
     checked("GET", FRONTEND + "/info/2", 200)
     checked("GET", FRONTEND + "/info/999", 404)

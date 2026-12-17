@@ -34,7 +34,17 @@ def init_db():
              "undergraduate school", 5, 45),
 
             (4, "Cooking for the Impatient Undergrad",
-             "undergraduate school", 5, 30)
+             "undergraduate school", 5, 30),
+
+            # New books added in Lab 2
+            (5, "How to finish Project 3 on time",
+             "distributed systems", 5, 35),
+
+            (6, "Why theory classes are so hard",
+             "undergraduate school", 5, 25),
+
+            (7, "Spring in the Pioneer Valley",
+             "undergraduate school", 5, 20)
         ]
 
         connection.executemany("""
