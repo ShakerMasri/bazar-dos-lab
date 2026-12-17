@@ -1,8 +1,9 @@
 
-from flask import Flask, jsonify, request
+from flask import Flask, g, jsonify, make_response, request
 import logging
 import os
 import sqlite3
+import time
 
 import requests
 
@@ -89,6 +90,16 @@ def replicate():
     return jsonify({"message": "Replicated"})
 
 
+def timed(name, function, *args):
+    """Call a function and add its time to this request's timings (ms)."""
+    start = time.perf_counter()
+    try:
+        return function(*args)
+    finally:
+        elapsed = (time.perf_counter() - start) * 1000
+        g.timings[name] = g.timings.get(name, 0) + elapsed
+
+
 @app.patch("/update/<int:item_number>")
 def update(item_number):
     data = request.get_json(silent=True)
@@ -105,6 +116,9 @@ def update(item_number):
             app.logger.exception("Could not pass the write to the primary")
             return jsonify({"error": "Primary catalog unavailable"}), 503
 
+    g.timings = {}
+    start = time.perf_counter()
+
     # One write at a time: clear the cache, change our database, copy to the backup.
     with replication.write_lock:
         try:
@@ -116,14 +130,21 @@ def update(item_number):
 
         status = result[1] if isinstance(result, tuple) else 200
         if status == 200:
-            replication.copy_to_backup(item_number)
+            timed("replicate", replication.copy_to_backup, item_number)
             # Again after the write: a reader that came between the first
             # invalidate and the write has put the old value back in the cache.
             try:
-                invalidate(item_number)
+                timed("invalidate", invalidate, item_number)
             except requests.RequestException:
                 app.logger.exception("Second invalidate failed for %s", item_number)
-    return result
+
+    # Report where the time went, for the performance measurements.
+    g.timings["total"] = (time.perf_counter() - start) * 1000
+    response = make_response(result)
+    response.headers["Server-Timing"] = ", ".join(
+        f"{name};dur={value:.3f}" for name, value in g.timings.items()
+    )
+    return response
 
 
 def write_locally(item_number, data):
@@ -135,7 +156,7 @@ def write_locally(item_number, data):
         if type(price) is not int or price < 0:
             return jsonify({"error": "Price must be a non-negative integer"}), 400
 
-        invalidate(item_number)  # the lab requires this before any write
+        timed("invalidate", invalidate, item_number)  # the lab requires this before any write
         connection = sqlite3.connect(DB_PATH, timeout=5)
 
         try:
@@ -166,7 +187,7 @@ def write_locally(item_number, data):
     if type(delta) is not int or delta == 0:
         return jsonify({"error": "stock_delta must be a nonzero integer"}), 400
 
-    invalidate(item_number)  # the lab requires this before any write
+    timed("invalidate", invalidate, item_number)  # the lab requires this before any write
     connection = sqlite3.connect(DB_PATH, timeout=5)
 
     try:
