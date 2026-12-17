@@ -7,6 +7,7 @@ import sqlite3
 import requests
 
 import replication
+from cache_client import invalidate
 from database import DB_PATH, init_db
 
 app = Flask(__name__)
@@ -104,12 +105,24 @@ def update(item_number):
             app.logger.exception("Could not pass the write to the primary")
             return jsonify({"error": "Primary catalog unavailable"}), 503
 
-    # One write at a time: change our database, then copy it to the backup.
+    # One write at a time: clear the cache, change our database, copy to the backup.
     with replication.write_lock:
-        result = write_locally(item_number, data)
+        try:
+            result = write_locally(item_number, data)
+        except requests.RequestException:
+            # Nothing was written yet, so refusing keeps everything consistent.
+            app.logger.exception("Cache did not confirm the invalidate")
+            return jsonify({"error": "Cache unavailable, nothing was changed"}), 503
+
         status = result[1] if isinstance(result, tuple) else 200
         if status == 200:
             replication.copy_to_backup(item_number)
+            # Again after the write: a reader that came between the first
+            # invalidate and the write has put the old value back in the cache.
+            try:
+                invalidate(item_number)
+            except requests.RequestException:
+                app.logger.exception("Second invalidate failed for %s", item_number)
     return result
 
 
@@ -122,6 +135,7 @@ def write_locally(item_number, data):
         if type(price) is not int or price < 0:
             return jsonify({"error": "Price must be a non-negative integer"}), 400
 
+        invalidate(item_number)  # the lab requires this before any write
         connection = sqlite3.connect(DB_PATH, timeout=5)
 
         try:
@@ -152,6 +166,7 @@ def write_locally(item_number, data):
     if type(delta) is not int or delta == 0:
         return jsonify({"error": "stock_delta must be a nonzero integer"}), 400
 
+    invalidate(item_number)  # the lab requires this before any write
     connection = sqlite3.connect(DB_PATH, timeout=5)
 
     try:
