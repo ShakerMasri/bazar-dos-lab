@@ -1,220 +1,336 @@
-frontend-1  |  * Serving Flask app 'app'
-frontend-1  |  * Debug mode: off
-frontend-1  | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
-frontend-1  |  * Running on all addresses (0.0.0.0)
-frontend-1  |  * Running on http://127.0.0.1:5000
-frontend-1  |  * Running on http://172.19.0.6:5000
-frontend-1  | INFO:werkzeug:[33mPress CTRL+C to quit[0m
-frontend-1  | INFO:app:Cache invalidate: book 1 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "[33mDELETE /cache/1 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 2 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 4 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 5 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "[33mDELETE /cache/5 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 6 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "[33mDELETE /cache/6 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 7 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "[33mDELETE /cache/7 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /health HTTP/1.1" 200 -
-frontend-1  | INFO:app:Frontend search requested: distributed systems
-frontend-1  | INFO:app:GET /search/distributed%20systems -> http://catalog-1:5000
-order-1-1   |  * Serving Flask app 'app'
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /search/distributed%20systems HTTP/1.1" 200 -
-frontend-1  | INFO:app:Frontend search requested: undergraduate school
-frontend-1  | INFO:app:GET /search/undergraduate%20school -> http://catalog-2:5000
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /search/undergraduate%20school HTTP/1.1" 200 -
-frontend-1  | INFO:app:Frontend search requested: nonexistent
-frontend-1  | INFO:app:GET /search/nonexistent -> http://catalog-1:5000
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /search/nonexistent HTTP/1.1" 200 -
-frontend-1  | INFO:app:Frontend book info requested: 2
-frontend-1  | INFO:app:GET /info/2 -> http://catalog-2:5000
-frontend-1  | INFO:app:Cache miss: book 2
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /info/2 HTTP/1.1" 200 -
-frontend-1  | INFO:app:Frontend book info requested: 999
-order-2-1   |  * Serving Flask app 'app'
-frontend-1  | INFO:app:GET /info/999 -> http://catalog-1:5000
-frontend-1  | INFO:app:Cache miss: book 999
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "[33mGET /info/999 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Frontend purchase requested: 999
-frontend-1  | INFO:app:POST /purchase/999 -> http://order-1:5000
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "[33mPOST /purchase/999 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 4 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 4 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Frontend book info requested: 4
-frontend-1  | INFO:app:GET /info/4 -> http://catalog-2:5000
-frontend-1  | INFO:app:Cache miss: book 4
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /info/4 HTTP/1.1" 200 -
-frontend-1  | INFO:app:Frontend purchase requested: 4
-frontend-1  | INFO:app:Frontend purchase requested: 4
-frontend-1  | INFO:app:Cache invalidate: book 4 (removed)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "DELETE /cache/4 HTTP/1.1" 200 -
-frontend-1  | INFO:app:Cache invalidate: book 4 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:Cache invalidate: book 4 (not cached)
-frontend-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
-frontend-1  | INFO:app:POST /purchase/4 -> http://order-1:5000
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "[31m[1mPOST /purchase/4 HTTP/1.1[0m" 409 -
-frontend-1  | INFO:app:POST /purchase/4 -> http://order-2:5000
-frontend-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "POST /purchase/4 HTTP/1.1" 200 -
-frontend-1  | INFO:app:Frontend book info requested: 4
-frontend-1  | INFO:app:GET /info/4 -> http://catalog-1:5000
 catalog-2-1  | INFO:replication:copied the catalog from http://catalog-1:5000
-order-1-1    |  * Debug mode: off
 catalog-2-1  |  * Serving Flask app 'app'
 catalog-2-1  |  * Debug mode: off
-order-1-1    | WARNING:replication:peer http://order-2:5000 not reachable yet
 catalog-2-1  | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
 catalog-2-1  |  * Running on all addresses (0.0.0.0)
 catalog-2-1  |  * Running on http://127.0.0.1:5000
-catalog-2-1  |  * Running on http://172.19.0.3:5000
+catalog-2-1  |  * Running on http://172.18.0.3:5000
 catalog-2-1  | INFO:werkzeug:[33mPress CTRL+C to quit[0m
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "GET /health HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:14] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "GET /search/undergraduate%20school HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "GET /info/2 HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "GET /info/4 HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:15] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "GET /health HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /health HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "GET /search/undergraduate%20school HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "GET /info/2 HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "GET /info/4 HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "PUT /replicate HTTP/1.1" 200 -
 catalog-2-1  | WARNING:replication:waiting for the primary at http://catalog-1:5000
 catalog-2-1  | INFO:replication:copied the catalog from http://catalog-1:5000
 catalog-2-1  |  * Serving Flask app 'app'
 catalog-2-1  |  * Debug mode: off
-order-2-1   |  * Debug mode: off
+catalog-2-1  | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+catalog-2-1  |  * Running on all addresses (0.0.0.0)
+catalog-2-1  |  * Running on http://127.0.0.1:5000
+catalog-2-1  |  * Running on http://172.18.0.5:5000
+catalog-2-1  | INFO:werkzeug:[33mPress CTRL+C to quit[0m
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "GET /health HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:49] "GET /health HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "PATCH /update/1 HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+catalog-2-1  | INFO:replication:copied the catalog from http://catalog-1:5000
+catalog-2-1  |  * Serving Flask app 'app'
+catalog-2-1  |  * Debug mode: off
+catalog-2-1  | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+catalog-2-1  |  * Running on all addresses (0.0.0.0)
+catalog-2-1  |  * Running on http://127.0.0.1:5000
+catalog-2-1  |  * Running on http://172.18.0.5:5000
+catalog-2-1  | INFO:werkzeug:[33mPress CTRL+C to quit[0m
+catalog-2-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:01] "GET /health HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:01] "GET /info/1 HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "PUT /replicate HTTP/1.1" 200 -
+catalog-2-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:12] "PUT /replicate HTTP/1.1" 200 -
+frontend-1   |  * Serving Flask app 'app'
+order-2-1    |  * Serving Flask app 'app'
+frontend-1   |  * Debug mode: off
+frontend-1   | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+frontend-1   |  * Running on all addresses (0.0.0.0)
+frontend-1   |  * Running on http://127.0.0.1:5000
+frontend-1   |  * Running on http://172.18.0.6:5000
+order-2-1    |  * Debug mode: off
+frontend-1   | INFO:werkzeug:[33mPress CTRL+C to quit[0m
+frontend-1   | INFO:app:Cache invalidate: book 1 (not cached)
 order-2-1    | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "[33mDELETE /cache/1 HTTP/1.1[0m" 404 -
 order-2-1    |  * Running on all addresses (0.0.0.0)
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
 order-2-1    |  * Running on http://127.0.0.1:5000
-order-2-1    |  * Running on http://172.19.0.5:5000
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+order-2-1    |  * Running on http://172.18.0.5:5000
 order-2-1    | INFO:werkzeug:[33mPress CTRL+C to quit[0m
 order-2-1    | INFO:replication:copied 0 order(s) from http://order-1:5000
+catalog-1-1  |  * Serving Flask app 'app'
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 4 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 5 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "[33mDELETE /cache/5 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 6 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "[33mDELETE /cache/6 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 7 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:35] "[33mDELETE /cache/7 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /health HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend search requested: distributed systems
+frontend-1   | INFO:app:GET /search/distributed%20systems -> http://catalog-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /search/distributed%20systems HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend search requested: undergraduate school
+frontend-1   | INFO:app:GET /search/undergraduate%20school -> http://catalog-2:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /search/undergraduate%20school HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend search requested: nonexistent
+frontend-1   | INFO:app:GET /search/nonexistent -> http://catalog-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /search/nonexistent HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend book info requested: 2
+frontend-1   | INFO:app:GET /info/2 -> http://catalog-2:5000
+frontend-1   | INFO:app:Cache miss: book 2
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /info/2 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend book info requested: 999
+frontend-1   | INFO:app:GET /info/999 -> http://catalog-1:5000
+frontend-1   | INFO:app:Cache miss: book 999
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "[33mGET /info/999 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Frontend purchase requested: 999
+frontend-1   | INFO:app:POST /purchase/999 -> http://order-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "[33mPOST /purchase/999 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+order-1-1    |  * Serving Flask app 'app'
 order-2-1    | INFO:app:Order purchase requested: 4
-order-2-1    | INFO:replication:replicated 1 order(s) to http://order-1:5000
-order-2-1    | INFO:app:bought book Cooking for the Impatient Undergrad (order ecc7ee28-036e-4591-be39-1da87709cd24)
-order-2-1    | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "POST /purchase/4 HTTP/1.1" 200 -
+order-2-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "[31m[1mPOST /purchase/4 HTTP/1.1[0m" 409 -
+order-2-1    | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:37:36] "PUT /replicate HTTP/1.1" 200 -
 order-2-1    | INFO:app:Order purchase requested: 4
 order-2-1    | INFO:app:Purchase rejected (out of stock): 4
-order-2-1    | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "[31m[1mPOST /purchase/4 HTTP/1.1[0m" 409 -
+order-2-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "[31m[1mPOST /purchase/4 HTTP/1.1[0m" 409 -
 order-2-1    |  * Serving Flask app 'app'
 order-2-1    |  * Debug mode: off
 order-2-1    | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
 order-2-1    |  * Running on all addresses (0.0.0.0)
 order-2-1    |  * Running on http://127.0.0.1:5000
-order-2-1    |  * Running on http://172.19.0.5:5000
+order-2-1    |  * Running on http://172.18.0.4:5000
 order-2-1    | INFO:werkzeug:[33mPress CTRL+C to quit[0m
-order-2-1    | WARNING:replication:peer http://order-1:5000 not reachable yet
-order-2-1    | INFO:werkzeug:172.19.0.4 - - [20/Dec/2026 16:36:27] "GET /orders HTTP/1.1" 200 -
+order-2-1    | INFO:replication:copied 1 order(s) from http://order-1:5000
+order-2-1    | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:48] "GET /health HTTP/1.1" 200 -
+order-2-1    | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:48] "PUT /replicate HTTP/1.1" 200 -
 order-2-1    | INFO:replication:replicated 1 order(s) to http://order-1:5000
 order-2-1    | INFO:replication:peer is up to date again
-order-2-1    | INFO:werkzeug:172.19.0.4 - - [20/Dec/2026 16:36:28] "GET /health HTTP/1.1" 200 -
-order-2-1    | INFO:werkzeug:172.19.0.4 - - [20/Dec/2026 16:36:28] "PUT /replicate HTTP/1.1" 200 -
+order-2-1    | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:50] "PUT /replicate HTTP/1.1" 200 -
+order-2-1    | INFO:app:Order purchase requested: 2
+order-2-1    | INFO:replication:replicated 1 order(s) to http://order-1:5000
+order-2-1    | INFO:app:bought book RPCs for Noobs (order 00240f10-567d-4c51-9bc0-83f4a78dcf5e)
+order-2-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:38:01] "POST /purchase/2 HTTP/1.1" 200 -
+order-2-1    | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:01] "PUT /replicate HTTP/1.1" 200 -
+order-2-1    | INFO:app:Order purchase requested: 2
+order-2-1    | INFO:replication:replicated 1 order(s) to http://order-1:5000
+order-2-1    | INFO:app:bought book RPCs for Noobs (order 5a599fb5-f2cc-40db-90e7-508b492ee83f)
+order-2-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:38:01] "POST /purchase/2 HTTP/1.1" 200 -
+order-2-1    | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:01] "PUT /replicate HTTP/1.1" 200 -
+order-2-1    |  * Serving Flask app 'app'
+order-2-1    |  * Debug mode: off
+order-2-1    | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+order-2-1    |  * Running on all addresses (0.0.0.0)
+order-2-1    |  * Running on http://127.0.0.1:5000
+order-2-1    |  * Running on http://172.18.0.4:5000
+order-2-1    | INFO:werkzeug:[33mPress CTRL+C to quit[0m
+order-2-1    | INFO:replication:copied 7 order(s) from http://order-1:5000
+order-2-1    | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:12] "GET /health HTTP/1.1" 200 -
+order-2-1    | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:12] "PUT /replicate HTTP/1.1" 200 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 4 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 4 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Frontend book info requested: 4
+frontend-1   | INFO:app:GET /info/4 -> http://catalog-2:5000
 frontend-1   | INFO:app:Cache miss: book 4
-frontend-1   | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /info/4 HTTP/1.1" 200 -
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /info/4 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend purchase requested: 4
+frontend-1   | INFO:app:Frontend purchase requested: 4
+frontend-1   | INFO:app:Cache invalidate: book 4 (removed)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "DELETE /cache/4 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Cache invalidate: book 4 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 4 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:36] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:POST /purchase/4 -> http://order-2:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "[31m[1mPOST /purchase/4 HTTP/1.1[0m" 409 -
+frontend-1   | INFO:app:POST /purchase/4 -> http://order-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "POST /purchase/4 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend book info requested: 4
+frontend-1   | INFO:app:GET /info/4 -> http://catalog-1:5000
+frontend-1   | INFO:app:Cache miss: book 4
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /info/4 HTTP/1.1" 200 -
 frontend-1   | INFO:app:Frontend purchase requested: 4
 frontend-1   | INFO:app:POST /purchase/4 -> http://order-2:5000
-frontend-1   | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "[31m[1mPOST /purchase/4 HTTP/1.1[0m" 409 -
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "[31m[1mPOST /purchase/4 HTTP/1.1[0m" 409 -
 frontend-1   |  * Serving Flask app 'app'
 frontend-1   |  * Debug mode: off
 frontend-1   | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
 frontend-1   |  * Running on all addresses (0.0.0.0)
 frontend-1   |  * Running on http://127.0.0.1:5000
-frontend-1   |  * Running on http://172.19.0.2:5000
+frontend-1   |  * Running on http://172.18.0.6:5000
 frontend-1   | INFO:werkzeug:[33mPress CTRL+C to quit[0m
-frontend-1   | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:28] "GET /health HTTP/1.1" 200 -
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:48] "GET /health HTTP/1.1" 200 -
+frontend-1   | INFO:app:Cache invalidate: book 1 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "[33mDELETE /cache/1 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 4 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "[33mDELETE /cache/4 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 5 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "[33mDELETE /cache/5 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 6 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "[33mDELETE /cache/6 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 7 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:48] "[33mDELETE /cache/7 HTTP/1.1[0m" 404 -
 frontend-1   | INFO:app:Frontend book info requested: 4
 frontend-1   | INFO:app:GET /info/4 -> http://catalog-1:5000
 frontend-1   | INFO:app:Cache miss: book 4
-frontend-1   | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:28] "GET /info/4 HTTP/1.1" 200 -
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:49] "GET /info/4 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend book info requested: 1
+frontend-1   | INFO:app:GET /info/1 -> http://catalog-2:5000
+frontend-1   | INFO:app:Cache miss: book 1
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend book info requested: 1
+frontend-1   | INFO:app:Cache hit: book 1
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Cache invalidate: book 1 (removed)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "DELETE /cache/1 HTTP/1.1" 200 -
 frontend-1   | INFO:app:Cache invalidate: book 1 (not cached)
-frontend-1   | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "[33mDELETE /cache/1 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "[33mDELETE /cache/1 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Frontend book info requested: 1
+frontend-1   | INFO:app:GET /info/1 -> http://catalog-1:5000
+frontend-1   | INFO:app:Cache miss: book 1
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend book info requested: 1
+frontend-1   | INFO:app:Cache hit: book 1
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Cache invalidate: book 1 (removed)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "DELETE /cache/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Cache invalidate: book 1 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "[33mDELETE /cache/1 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Frontend book info requested: 1
+frontend-1   | INFO:app:GET /info/1 -> http://catalog-2:5000
+frontend-1   | INFO:app:Cache miss: book 1
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend purchase requested: 1
+frontend-1   | INFO:app:Cache invalidate: book 1 (removed)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "DELETE /cache/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Cache invalidate: book 1 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "[33mDELETE /cache/1 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:POST /purchase/1 -> http://order-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "POST /purchase/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend book info requested: 1
+frontend-1   | INFO:app:GET /info/1 -> http://catalog-1:5000
+frontend-1   | INFO:app:Cache miss: book 1
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend book info requested: 1
+frontend-1   | INFO:app:Cache hit: book 1
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Cache invalidate: book 1 (removed)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "DELETE /cache/1 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Cache invalidate: book 1 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:50] "[33mDELETE /cache/1 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Frontend search requested: distributed systems
+frontend-1   | WARNING:app:GET /search/distributed%20systems -> http://catalog-2:5000 failed: HTTPConnectionPool(host='catalog-2', port=5000): Max retries exceeded with url: /search/distributed%20systems (Caused by NameResolutionError("HTTPConnection(host='catalog-2', port=5000): Failed to resolve 'catalog-2' ([Errno -2] Name or service not known)"))
+frontend-1   | INFO:app:GET /search/distributed%20systems -> http://catalog-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:00] "GET /search/distributed%20systems HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend search requested: distributed systems
+frontend-1   | INFO:app:GET /search/distributed%20systems -> http://catalog-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:00] "GET /search/distributed%20systems HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend search requested: distributed systems
+frontend-1   | WARNING:app:GET /search/distributed%20systems -> http://catalog-2:5000 failed: HTTPConnectionPool(host='catalog-2', port=5000): Max retries exceeded with url: /search/distributed%20systems (Caused by NameResolutionError("HTTPConnection(host='catalog-2', port=5000): Failed to resolve 'catalog-2' ([Errno -2] Name or service not known)"))
+frontend-1   | INFO:app:GET /search/distributed%20systems -> http://catalog-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:00] "GET /search/distributed%20systems HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend search requested: distributed systems
+frontend-1   | INFO:app:GET /search/distributed%20systems -> http://catalog-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:00] "GET /search/distributed%20systems HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend purchase requested: 2
 frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
-frontend-1   | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
-frontend-1   | INFO:app:Cache invalidate: book 3 (not cached)
-frontend-1   | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "[33mDELETE /cache/3 HTTP/1.1[0m" 404 -
-catalog-1-1  |  * Serving Flask app 'app'
-order-1-1    | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
-order-1-1    |  * Running on all addresses (0.0.0.0)
-order-1-1    |  * Running on http://127.0.0.1:5000
-order-1-1    |  * Running on http://172.19.0.4:5000
-order-1-1    | INFO:werkzeug:[33mPress CTRL+C to quit[0m
-order-1-1    | INFO:werkzeug:172.19.0.5 - - [20/Dec/2026 16:36:14] "GET /orders HTTP/1.1" 200 -
-order-1-1    | INFO:app:Order purchase requested: 999
-order-1-1    | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "[33mPOST /purchase/999 HTTP/1.1[0m" 404 -
-order-1-1    | INFO:app:Order purchase requested: 4
-order-1-1    | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "[31m[1mPOST /purchase/4 HTTP/1.1[0m" 409 -
-order-1-1    | INFO:werkzeug:172.19.0.5 - - [20/Dec/2026 16:36:15] "PUT /replicate HTTP/1.1" 200 -
-order-1-1    |  * Serving Flask app 'app'
-order-1-1    |  * Debug mode: off
-order-1-1    | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
-order-1-1    |  * Running on all addresses (0.0.0.0)
-order-1-1    |  * Running on http://127.0.0.1:5000
-order-1-1    |  * Running on http://172.19.0.4:5000
-order-1-1    | INFO:werkzeug:[33mPress CTRL+C to quit[0m
-order-1-1    | INFO:replication:copied 1 order(s) from http://order-2:5000
-order-1-1    | INFO:werkzeug:172.19.0.5 - - [20/Dec/2026 16:36:28] "GET /health HTTP/1.1" 200 -
-order-1-1    | INFO:werkzeug:172.19.0.5 - - [20/Dec/2026 16:36:28] "PUT /replicate HTTP/1.1" 200 -
-order-1-1    | INFO:replication:replicated 1 order(s) to http://order-2:5000
-order-1-1    | INFO:replication:peer is up to date again
-catalog-2-1  | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:POST /purchase/2 -> http://order-2:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:01] "POST /purchase/2 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend purchase requested: 2
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:POST /purchase/2 -> http://order-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:01] "POST /purchase/2 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend purchase requested: 2
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:POST /purchase/2 -> http://order-2:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:01] "POST /purchase/2 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend purchase requested: 2
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:01] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:POST /purchase/2 -> http://order-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:01] "POST /purchase/2 HTTP/1.1" 200 -
+frontend-1   | INFO:app:Frontend purchase requested: 2
+frontend-1   | WARNING:app:POST /purchase/2 -> http://order-2:5000 failed: HTTPConnectionPool(host='order-2', port=5000): Max retries exceeded with url: /purchase/2 (Caused by NameResolutionError("HTTPConnection(host='order-2', port=5000): Failed to resolve 'order-2' ([Errno -2] Name or service not known)"))
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:12] "[35m[1mPOST /purchase/2 HTTP/1.1[0m" 503 -
+frontend-1   | INFO:app:Frontend purchase requested: 2
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:12] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:Cache invalidate: book 2 (not cached)
+frontend-1   | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:38:12] "[33mDELETE /cache/2 HTTP/1.1[0m" 404 -
+frontend-1   | INFO:app:POST /purchase/2 -> http://order-1:5000
+frontend-1   | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:12] "POST /purchase/2 HTTP/1.1" 200 -
 catalog-1-1  |  * Debug mode: off
 catalog-1-1  | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
 catalog-1-1  |  * Running on all addresses (0.0.0.0)
 catalog-1-1  |  * Running on http://127.0.0.1:5000
-frontend-1   | INFO:app:Cache invalidate: book 4 (removed)
-catalog-2-1  |  * Running on all addresses (0.0.0.0)
-frontend-1   | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "DELETE /cache/4 HTTP/1.1" 200 -
-frontend-1   | INFO:app:Cache invalidate: book 5 (not cached)
-catalog-2-1  |  * Running on http://127.0.0.1:5000
-frontend-1   | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "[33mDELETE /cache/5 HTTP/1.1[0m" 404 -
-catalog-2-1  |  * Running on http://172.19.0.3:5000
-frontend-1   | INFO:app:Cache invalidate: book 6 (not cached)
-catalog-2-1  | INFO:werkzeug:[33mPress CTRL+C to quit[0m
-frontend-1   | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "[33mDELETE /cache/6 HTTP/1.1[0m" 404 -
-frontend-1   | INFO:app:Cache invalidate: book 7 (not cached)
-frontend-1   | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "[33mDELETE /cache/7 HTTP/1.1[0m" 404 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "GET /health HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "PUT /replicate HTTP/1.1" 200 -
-catalog-2-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:28] "PUT /replicate HTTP/1.1" 200 -
-catalog-1-1  |  * Running on http://172.19.0.2:5000
+catalog-1-1  |  * Running on http://172.18.0.2:5000
 catalog-1-1  | INFO:werkzeug:[33mPress CTRL+C to quit[0m
-catalog-1-1  | INFO:werkzeug:172.19.0.3 - - [20/Dec/2026 16:36:14] "GET /snapshot HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.3 - - [20/Dec/2026 17:37:35] "GET /snapshot HTTP/1.1" 200 -
 catalog-1-1  | INFO:replication:replicated {'id': 1, 'quantity': 5, 'price': 40} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 2, 'quantity': 5, 'price': 50} to http://catalog-2:5000
@@ -230,65 +346,112 @@ catalog-1-1  | INFO:invalidation:invalidate book 6 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 7, 'quantity': 5, 'price': 20} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 7 -> HTTP 404
 catalog-1-1  | INFO:replication:backup is up to date again
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /health HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "GET /search/distributed%20systems HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "GET /search/nonexistent HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "[33mGET /info/999 HTTP/1.1[0m" 404 -
-catalog-1-1  | INFO:werkzeug:172.19.0.4 - - [20/Dec/2026 16:36:15] "[33mGET /info/999 HTTP/1.1[0m" 404 -
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /info/3 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /health HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "GET /search/distributed%20systems HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "GET /search/nonexistent HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "[33mGET /info/999 HTTP/1.1[0m" 404 -
+catalog-1-1  | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:37:36] "[33mGET /info/999 HTTP/1.1[0m" 404 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /info/3 HTTP/1.1" 200 -
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 3, 'quantity': 5, 'price': 46} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "PATCH /update/3 HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /info/3 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "PATCH /update/3 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /info/3 HTTP/1.1" 200 -
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 3, 'quantity': 5, 'price': 45} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "PATCH /update/3 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "PATCH /update/3 HTTP/1.1" 200 -
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 3, 'quantity': 7, 'price': 45} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "PATCH /update/3 HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /info/3 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "PATCH /update/3 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /info/3 HTTP/1.1" 200 -
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 3, 'quantity': 5, 'price': 45} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "PATCH /update/3 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "PATCH /update/3 HTTP/1.1" 200 -
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "[31m[1mPATCH /update/3 HTTP/1.1[0m" 409 -
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /info/3 HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "GET /info/4 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "[31m[1mPATCH /update/3 HTTP/1.1[0m" 409 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /info/3 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "GET /info/4 HTTP/1.1" 200 -
 catalog-1-1  | INFO:invalidation:invalidate book 4 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 4, 'quantity': 1, 'price': 30} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 4 -> HTTP 404
-catalog-1-1  | INFO:werkzeug:172.19.0.1 - - [20/Dec/2026 16:36:15] "PATCH /update/4 HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.5 - - [20/Dec/2026 16:36:15] "GET /info/4 HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.4 - - [20/Dec/2026 16:36:15] "GET /info/4 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:36] "PATCH /update/4 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:37:36] "GET /info/4 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.5 - - [20/Dec/2026 17:37:36] "GET /info/4 HTTP/1.1" 200 -
 catalog-1-1  | INFO:invalidation:invalidate book 4 -> HTTP 200
 catalog-1-1  | INFO:replication:replicated {'id': 4, 'quantity': 0, 'price': 30} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 4 -> HTTP 404
-catalog-1-1  | INFO:werkzeug:172.19.0.5 - - [20/Dec/2026 16:36:15] "PATCH /update/4 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:37:36] "PATCH /update/4 HTTP/1.1" 200 -
 catalog-1-1  | INFO:invalidation:invalidate book 4 -> HTTP 404
-catalog-1-1  | INFO:werkzeug:172.19.0.4 - - [20/Dec/2026 16:36:15] "[31m[1mPATCH /update/4 HTTP/1.1[0m" 409 -
-catalog-1-1  | INFO:werkzeug:172.19.0.6 - - [20/Dec/2026 16:36:15] "GET /info/4 HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.5 - - [20/Dec/2026 16:36:15] "GET /info/4 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.5 - - [20/Dec/2026 17:37:36] "[31m[1mPATCH /update/4 HTTP/1.1[0m" 409 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "GET /info/4 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.5 - - [20/Dec/2026 17:37:36] "GET /info/4 HTTP/1.1" 200 -
 catalog-1-1  |  * Serving Flask app 'app'
 catalog-1-1  |  * Debug mode: off
 catalog-1-1  | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
 catalog-1-1  |  * Running on all addresses (0.0.0.0)
 catalog-1-1  |  * Running on http://127.0.0.1:5000
-catalog-1-1  |  * Running on http://172.19.0.6:5000
+catalog-1-1  |  * Running on http://172.18.0.3:5000
 catalog-1-1  | INFO:werkzeug:[33mPress CTRL+C to quit[0m
-catalog-1-1  | INFO:werkzeug:172.19.0.3 - - [20/Dec/2026 16:36:28] "GET /snapshot HTTP/1.1" 200 -
-catalog-1-1  | INFO:werkzeug:172.19.0.2 - - [20/Dec/2026 16:36:28] "GET /info/4 HTTP/1.1" 200 -
+order-1-1    |  * Debug mode: off
+order-1-1    | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+order-1-1    |  * Running on all addresses (0.0.0.0)
+order-1-1    |  * Running on http://127.0.0.1:5000
+order-1-1    |  * Running on http://172.18.0.4:5000
+order-1-1    | INFO:werkzeug:[33mPress CTRL+C to quit[0m
+order-1-1    | WARNING:replication:peer http://order-2:5000 not reachable yet
+order-1-1    | INFO:werkzeug:172.18.0.5 - - [20/Dec/2026 17:37:35] "GET /orders HTTP/1.1" 200 -
+order-1-1    | INFO:app:Order purchase requested: 999
+order-1-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "[33mPOST /purchase/999 HTTP/1.1[0m" 404 -
+order-1-1    | INFO:app:Order purchase requested: 4
+order-1-1    | INFO:replication:replicated 1 order(s) to http://order-2:5000
+order-1-1    | INFO:app:bought book Cooking for the Impatient Undergrad (order c8229ee4-b215-41fd-9011-472e2995d4e5)
+order-1-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:36] "POST /purchase/4 HTTP/1.1" 200 -
+order-1-1    |  * Serving Flask app 'app'
+order-1-1    |  * Debug mode: off
+order-1-1    | WARNING:replication:peer http://order-2:5000 not reachable yet
+order-1-1    | INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+order-1-1    |  * Running on all addresses (0.0.0.0)
+order-1-1    |  * Running on http://127.0.0.1:5000
+order-1-1    |  * Running on http://172.18.0.2:5000
+order-1-1    | INFO:werkzeug:[33mPress CTRL+C to quit[0m
+order-1-1    | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:37:47] "GET /orders HTTP/1.1" 200 -
+order-1-1    | INFO:replication:replicated 1 order(s) to http://order-2:5000
+order-1-1    | INFO:replication:peer is up to date again
+order-1-1    | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:37:48] "GET /health HTTP/1.1" 200 -
+order-1-1    | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:37:48] "PUT /replicate HTTP/1.1" 200 -
+order-1-1    | INFO:app:Order purchase requested: 1
+catalog-1-1  | INFO:werkzeug:172.18.0.5 - - [20/Dec/2026 17:37:48] "GET /snapshot HTTP/1.1" 200 -
+order-1-1    | INFO:replication:replicated 1 order(s) to http://order-2:5000
+order-1-1    | INFO:app:bought book How to get a good grade in DOS in 40 minutes a day (order 98716874-7e72-4080-b6a7-f2a67745287b)
 catalog-1-1  | INFO:replication:replicated {'id': 1, 'quantity': 5, 'price': 40} to http://catalog-2:5000
+order-1-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:50] "POST /purchase/1 HTTP/1.1" 200 -
 catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 404
+order-1-1    | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:38:01] "PUT /replicate HTTP/1.1" 200 -
+order-1-1    | INFO:app:Order purchase requested: 2
+order-1-1    | INFO:replication:replicated 1 order(s) to http://order-2:5000
+order-1-1    | INFO:app:bought book RPCs for Noobs (order bd48cf06-e4ff-4a3b-83ad-5d98b50649a0)
+order-1-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:38:01] "POST /purchase/2 HTTP/1.1" 200 -
+order-1-1    | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:38:01] "PUT /replicate HTTP/1.1" 200 -
+order-1-1    | INFO:app:Order purchase requested: 2
+order-1-1    | INFO:replication:replicated 1 order(s) to http://order-2:5000
+order-1-1    | INFO:app:bought book RPCs for Noobs (order 5cc16bd3-78d2-43e8-a141-24e917230a49)
+order-1-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:38:01] "POST /purchase/2 HTTP/1.1" 200 -
+order-1-1    | INFO:app:Order purchase requested: 2
+order-1-1    | WARNING:replication:peer missed order 24f0c628-0d7c-42d9-8f63-51310eaace1c: HTTPConnectionPool(host='order-2', port=5000): Max retries exceeded with url: /replicate (Caused by NameResolutionError("HTTPConnection(host='order-2', port=5000): Failed to resolve 'order-2' ([Errno -2] Name or service not known)"))
+order-1-1    | INFO:app:bought book RPCs for Noobs (order 24f0c628-0d7c-42d9-8f63-51310eaace1c)
+order-1-1    | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:38:12] "POST /purchase/2 HTTP/1.1" 200 -
+order-1-1    | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:38:12] "GET /orders HTTP/1.1" 200 -
+order-1-1    | INFO:replication:replicated 1 order(s) to http://order-2:5000
+order-1-1    | INFO:replication:peer is up to date again
 catalog-1-1  | INFO:replication:replicated {'id': 2, 'quantity': 5, 'price': 50} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 3, 'quantity': 5, 'price': 45} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 3 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 4, 'quantity': 0, 'price': 30} to http://catalog-2:5000
-catalog-1-1  | INFO:invalidation:invalidate book 4 -> HTTP 200
+catalog-1-1  | INFO:invalidation:invalidate book 4 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 5, 'quantity': 5, 'price': 35} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 5 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 6, 'quantity': 5, 'price': 25} to http://catalog-2:5000
@@ -296,3 +459,56 @@ catalog-1-1  | INFO:invalidation:invalidate book 6 -> HTTP 404
 catalog-1-1  | INFO:replication:replicated {'id': 7, 'quantity': 5, 'price': 20} to http://catalog-2:5000
 catalog-1-1  | INFO:invalidation:invalidate book 7 -> HTTP 404
 catalog-1-1  | INFO:replication:backup is up to date again
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:49] "GET /info/4 HTTP/1.1" 200 -
+catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 200
+catalog-1-1  | INFO:replication:replicated {'id': 1, 'quantity': 5, 'price': 45} to http://catalog-2:5000
+catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 404
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "PATCH /update/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 200
+catalog-1-1  | INFO:replication:replicated {'id': 1, 'quantity': 5, 'price': 40} to http://catalog-2:5000
+catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 404
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "PATCH /update/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 200
+catalog-1-1  | INFO:replication:replicated {'id': 1, 'quantity': 4, 'price': 40} to http://catalog-2:5000
+catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 404
+catalog-1-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:37:50] "PATCH /update/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 200
+catalog-1-1  | INFO:replication:replicated {'id': 1, 'quantity': 7, 'price': 40} to http://catalog-2:5000
+catalog-1-1  | INFO:invalidation:invalidate book 1 -> HTTP 404
+catalog-1-1  | INFO:werkzeug:172.18.0.5 - - [20/Dec/2026 17:37:50] "PATCH /update/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:37:50] "GET /info/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:38:00] "GET /search/distributed%20systems HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:38:00] "GET /search/distributed%20systems HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:38:00] "GET /search/distributed%20systems HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.6 - - [20/Dec/2026 17:38:00] "GET /search/distributed%20systems HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.5 - - [20/Dec/2026 17:38:00] "GET /snapshot HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.1 - - [20/Dec/2026 17:38:01] "GET /info/1 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:38:01] "GET /info/2 HTTP/1.1" 200 -
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:replication:replicated {'id': 2, 'quantity': 4, 'price': 50} to http://catalog-2:5000
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:38:01] "PATCH /update/2 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:01] "GET /info/2 HTTP/1.1" 200 -
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:replication:replicated {'id': 2, 'quantity': 3, 'price': 50} to http://catalog-2:5000
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:01] "PATCH /update/2 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:38:01] "GET /info/2 HTTP/1.1" 200 -
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:replication:replicated {'id': 2, 'quantity': 2, 'price': 50} to http://catalog-2:5000
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:werkzeug:172.18.0.4 - - [20/Dec/2026 17:38:01] "PATCH /update/2 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:01] "GET /info/2 HTTP/1.1" 200 -
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:replication:replicated {'id': 2, 'quantity': 1, 'price': 50} to http://catalog-2:5000
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:01] "PATCH /update/2 HTTP/1.1" 200 -
+catalog-1-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:12] "GET /info/2 HTTP/1.1" 200 -
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:replication:replicated {'id': 2, 'quantity': 0, 'price': 50} to http://catalog-2:5000
+catalog-1-1  | INFO:invalidation:invalidate book 2 -> HTTP 404
+catalog-1-1  | INFO:werkzeug:172.18.0.2 - - [20/Dec/2026 17:38:12] "PATCH /update/2 HTTP/1.1" 200 -
