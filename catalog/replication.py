@@ -29,6 +29,7 @@ write_lock = Lock()
 
 # Books whose latest state has not reached the backup. Guarded by write_lock.
 missed = set()
+backup_down = False
 
 
 def read_state(item_number=None):
@@ -63,11 +64,11 @@ def apply_state(books):
         connection.close()
 
 
-def _send(item_number):
-    """Send one book's current state to the backup. Raises if it fails."""
-    state = read_state(item_number)[0]
-    requests.put(f"{BACKUP_URL}/replicate", json=[state], timeout=2).raise_for_status()
-    log.info("replicated %s to %s", state, BACKUP_URL)
+def _send(item_numbers):
+    """Send the current state of some books to the backup. Raises if it fails."""
+    states = [book for book in read_state() if book["id"] in set(item_numbers)]
+    requests.put(f"{BACKUP_URL}/replicate", json=states, timeout=2).raise_for_status()
+    log.info("replicated %s to %s", states, BACKUP_URL)
 
 
 def copy_to_backup(item_number):
@@ -76,21 +77,32 @@ def copy_to_backup(item_number):
     If the backup is down the sale still goes through. The book is remembered
     in `missed` and resend_missed() delivers it later.
     """
+    global backup_down
     if not BACKUP_URL:
         return
-    if missed:
+    if backup_down:
         # Backup already known to be down: do not make every buyer wait for it.
         missed.add(item_number)
         return
+    pending = missed | {item_number}
     try:
-        _send(item_number)
+        _send(pending)
     except requests.RequestException as exc:
-        missed.add(item_number)
+        backup_down = True
+        missed.update(pending)
         log.warning("backup missed book %s: %s", item_number, exc)
+        return
+    missed.clear()
+    for other in pending - {item_number}:
+        try:
+            invalidate(other)
+        except requests.RequestException:
+            missed.add(other)
 
 
 def resend_missed():
     """Primary: background loop that delivers missed writes to the backup."""
+    global backup_down
     while True:
         time.sleep(1)
         if not missed:
@@ -99,8 +111,10 @@ def resend_missed():
             # Checked without the lock, so a dead backup never blocks buyers.
             requests.get(f"{BACKUP_URL}/health", timeout=2).raise_for_status()
             with write_lock:
-                for item_number in sorted(missed):
-                    _send(item_number)
+                pending = set(missed)
+                _send(pending)
+                backup_down = False
+                for item_number in sorted(pending):
                     # The cache may hold an old value read from the backup.
                     invalidate(item_number)
                     missed.discard(item_number)

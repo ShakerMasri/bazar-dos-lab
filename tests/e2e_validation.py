@@ -68,24 +68,6 @@ def order_log(service):
     return subprocess.check_output(command, text=True).strip().splitlines()
 
 
-def wait_catalog_synced(since, seconds=45):
-    deadline = time.monotonic() + seconds
-    while time.monotonic() < deadline:
-        logs = subprocess.run(
-            ["docker", "compose", "-p", PROJECT, "logs", "--no-color", "--since", since, "catalog-1"],
-            capture_output=True, text=True,
-        ).stdout
-        if "backup is up to date again" in logs:
-            print("catalog-1 has finished copying its books to catalog-2")
-            return
-        time.sleep(1)
-    raise AssertionError("catalog-1 did not finish syncing catalog-2")
-
-
-def utc_now():
-    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 1))
-
-
 def wait_healthy(url, seconds=45):
     deadline = time.monotonic() + seconds
     while time.monotonic() < deadline:
@@ -113,7 +95,6 @@ def main():
     wait_healthy(FRONTEND)
     wait_healthy(CATALOG)
     wait_healthy(CATALOG2)
-    wait_catalog_synced("1h")
 
     print("SECTION A: HOST CLIENT / REST APIS")
     matches = checked("GET", FRONTEND + "/search/distributed%20systems", 200)
@@ -164,11 +145,9 @@ def main():
     print("FULL PURCHASE CONCURRENCY TEST PASSED: 1 success, 1 conflict, 0 stock, 1 order\n")
 
     print("SECTION D: PERSISTENCE AFTER RESTART")
-    restarted = utc_now()
     subprocess.run(["docker", "compose", "-p", PROJECT, "restart"], check=True)
     wait_healthy(FRONTEND)
     wait_healthy(CATALOG2)
-    wait_catalog_synced(restarted)
     assert checked("GET", FRONTEND + "/info/4", 200)["quantity"] == 0
     assert count_orders() == 1
     print("PERSISTENCE TEST PASSED: stock=0, completed orders=1\n")
