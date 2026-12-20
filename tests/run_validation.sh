@@ -9,6 +9,7 @@ export CATALOG_HOST_PORT=5101
 export CATALOG2_HOST_PORT=5103
 export BAZAR_TEST_FRONTEND="http://127.0.0.1:${FRONTEND_HOST_PORT}"
 export BAZAR_TEST_CATALOG="http://127.0.0.1:${CATALOG_HOST_PORT}"
+export BAZAR_TEST_CATALOG2="http://127.0.0.1:${CATALOG2_HOST_PORT}"
 
 command -v docker >/dev/null || { echo 'Docker required'; exit 1; }
 python3 -c 'import requests' || { echo 'Install requests: python3 -m pip install -r requirements-dev.txt'; exit 1; }
