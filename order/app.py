@@ -2,15 +2,18 @@
 import logging
 import os
 import sqlite3
+import uuid
 
 import requests
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from database import DB_PATH, init_db
+import replication
 
 app = Flask(__name__)
 logging.basicConfig(level=logging.INFO)
 CATALOG_URL = os.getenv("CATALOG_URL", "http://127.0.0.1:5001").rstrip("/")
 init_db()
+replication.start()
 
 
 @app.get("/health")
@@ -71,12 +74,12 @@ def purchase(item_number):
     # inventory may already be lower; the limitation is documented in the report.
     try:
         with sqlite3.connect(DB_PATH, timeout=10) as connection:
-            cursor = connection.execute(
-                "INSERT INTO orders (book_id, book_title, price, status) "
-                "VALUES (?, ?, ?, 'completed')",
-                (item_number, book["title"], book["price"]),
+            order_id = str(uuid.uuid4())
+            connection.execute(
+                "INSERT INTO orders (id, book_id, book_title, price, status) "
+                "VALUES (?, ?, ?, ?, 'completed')",
+                (order_id, item_number, book["title"], book["price"]),
             )
-            order_id = cursor.lastrowid
             connection.commit()
     except sqlite3.Error:
         app.logger.exception("Order record failed after Catalog stock decrement")
@@ -85,6 +88,7 @@ def purchase(item_number):
             "warning": "Catalog stock may already have been reduced"
         }), 500
 
+    replication.copy_to_peer(order_id)
     app.logger.info("bought book %s (order %s)", book["title"], order_id)
     return jsonify({
         "message": f"bought book {book['title']}",
@@ -93,6 +97,22 @@ def purchase(item_number):
         "order_id": order_id,
         "remaining_quantity": updated["quantity"],
     }), 200
+
+
+@app.get("/orders")
+def orders():
+    return jsonify(replication.read_orders())
+
+
+@app.put("/replicate")
+def replicate():
+    incoming = request.get_json(silent=True)
+    if not isinstance(incoming, list) or not all(
+        isinstance(o, dict) and all(c in o for c in replication.COLUMNS) for o in incoming
+    ):
+        return jsonify({"error": "Expected a list of orders"}), 400
+    replication.apply_orders(incoming)
+    return jsonify({"received": len(incoming)}), 200
 
 
 if __name__ == "__main__":

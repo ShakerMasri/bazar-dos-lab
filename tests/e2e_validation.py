@@ -30,12 +30,16 @@ def checked(method, url, expected, *, json_body=None):
 
 
 def count_orders():
-    command = [
-        "docker", "compose", "-p", PROJECT, "exec", "-T", "order", "python", "-c",
-        "import sqlite3; c=sqlite3.connect('file:/data/orders.db?mode=ro',uri=True); "
-        "print(c.execute('SELECT COUNT(*) FROM orders').fetchone()[0]); c.close()",
-    ]
-    return int(subprocess.check_output(command, text=True).strip())
+    counts = []
+    for service in ("order-1", "order-2"):
+        command = [
+            "docker", "compose", "-p", PROJECT, "exec", "-T", service, "python", "-c",
+            "import sqlite3; c=sqlite3.connect('file:/data/orders.db?mode=ro',uri=True); "
+            "print(c.execute('SELECT COUNT(*) FROM orders').fetchone()[0]); c.close()",
+        ]
+        counts.append(int(subprocess.check_output(command, text=True).strip()))
+    assert counts[0] == counts[1], f"Order replicas differ: {counts}"
+    return counts[0]
 
 
 def wait_healthy(url, seconds=45):

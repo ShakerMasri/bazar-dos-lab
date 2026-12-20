@@ -12,7 +12,7 @@ def init_db():
     try:
         connection.execute("""
             CREATE TABLE IF NOT EXISTS orders (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id TEXT PRIMARY KEY,
                 book_id INTEGER NOT NULL,
                 book_title TEXT NOT NULL,
                 price INTEGER NOT NULL CHECK (price >= 0),
