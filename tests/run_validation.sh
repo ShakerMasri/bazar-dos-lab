@@ -22,7 +22,7 @@ fi
 
 cleanup() {
   echo "Saving isolated service logs in docs/service-logs.txt..."
-  docker compose -p "$BAZAR_TEST_PROJECT" logs --no-color catalog-1 catalog-2 order frontend > docs/service-logs.txt 2>&1 || true
+  docker compose -p "$BAZAR_TEST_PROJECT" logs --no-color catalog-1 catalog-2 order-1 order-2 frontend > docs/service-logs.txt 2>&1 || true
   echo "Deleting ONLY the isolated '$BAZAR_TEST_PROJECT' containers and volumes..."
   docker compose -p "$BAZAR_TEST_PROJECT" down -v --remove-orphans || true
 }
